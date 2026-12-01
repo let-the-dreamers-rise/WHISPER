@@ -4,6 +4,8 @@ import "@nomicfoundation/hardhat-toolbox-viem";
 const pk = process.env.DEPLOYER_KEY;
 
 const config: HardhatUserConfig = {
+  sourcify: { enabled: true },
+  etherscan: { enabled: false } as any,
   solidity: {
     version: "0.8.24",
     settings: { optimizer: { enabled: true, runs: 500 }, viaIR: true, evmVersion: "cancun" },
