@@ -4,3 +4,5 @@ cache
 typechain-types
 .env
 coverage
+deployments/31337.json
+app/public/evidence/31337-*
