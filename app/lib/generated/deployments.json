@@ -1,7 +1,7 @@
 {
  "31337": {
   "chainId": 31337,
-  "deployedAt": "2026-12-01T03:14:46.103Z",
+  "deployedAt": "2026-12-01T13:47:59.556Z",
   "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
   "usdc": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
   "markets": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
