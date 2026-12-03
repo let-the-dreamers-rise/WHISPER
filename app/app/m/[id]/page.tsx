@@ -87,7 +87,7 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
         );
       })}
 
-      {open && <Hedge market={m} onPick={(b, amt) => { setPick(b); setPreset(amt); }} />}
+      {open && <div id="hedge"><Hedge market={m} onPick={(b, amt) => { setPick(b); setPreset(amt); }} /></div>}
 
       <Collect market={m} claimable={q.claimable} proposal={p} onDone={() => q.refetch()} />
 

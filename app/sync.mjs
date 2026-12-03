@@ -15,3 +15,11 @@ writeFileSync(`${out}deployments.json`, JSON.stringify(deployments, null, 1));
 writeFileSync(`${out}history.json`, JSON.stringify(JSON.parse(readFileSync(`${root}agent/history.json`, "utf8"))));
 writeFileSync(`${out}calendar.json`, readFileSync(`${root}agent/markets.json`));
 console.log("synced", Object.keys(deployments));
+// The newest posted result, baked in so the homepage hero plays instantly without waiting on an RPC.
+const evDir = `${root}app/public/evidence`;
+const ev = existsSync(evDir) ? readdirSync(evDir).filter((f) => f.endsWith(".json") && !f.startsWith("31337")) : [];
+const newest = ev.map((f) => ({ f, e: JSON.parse(readFileSync(`${evDir}/${f}`, "utf8")) })).sort((a, b) => b.e.filing.acceptedAt - a.e.filing.acceptedAt)[0];
+writeFileSync(`${out}last-gap.json`, JSON.stringify(newest ? {
+  marketId: Number(newest.f.replace(".json", "").split("-")[1]), ticker: newest.e.ticker, prevClose: newest.e.prevClose, open: newest.e.open,
+  moveBps: newest.e.moveBps, filedAt: newest.e.filing.acceptedAt, evidence: `/evidence/${newest.f}`, filing: newest.e.filing.url,
+} : null));

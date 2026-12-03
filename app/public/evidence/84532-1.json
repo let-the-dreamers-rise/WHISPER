@@ -1,0 +1,29 @@
+{
+  "ticker": "CRM",
+  "filing": {
+    "accession": "0001108524-26-000258",
+    "acceptedAt": 1796245597,
+    "items": "2.02,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/",
+    "acceptedAtISO": "2026-12-02T21:06:37.000Z"
+  },
+  "prevCloseDate": "2026-12-02",
+  "openDate": "2026-12-03",
+  "prevClose": 192.3699951171875,
+  "open": 172.44000244140625,
+  "moveBps": -1036,
+  "quotes": [
+    {
+      "source": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/CRM?interval=1d&range=6mo",
+      "prevClose": 192.3699951171875,
+      "open": 172.44000244140625
+    }
+  ],
+  "failedSources": [
+    "Alpha Vantage: no ALPHAVANTAGE_KEY",
+    "Twelve Data: no TWELVEDATA_KEY"
+  ],
+  "agreement": "single-source",
+  "generatedAt": "2026-12-03T16:18:19.862Z"
+}
