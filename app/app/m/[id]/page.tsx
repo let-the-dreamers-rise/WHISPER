@@ -11,6 +11,16 @@ import { Timeline } from "@/components/Timeline";
 import { Collect } from "@/components/Collect";
 import { Hedge } from "@/components/Hedge";
 
+const MCSS = `
+.mshell{max-width:1180px}
+.mtitle{font-size:clamp(30px,4vw,56px);letter-spacing:-.03em}
+.mgrid{display:block}
+@media (min-width:1020px){
+  .mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+  .mright{position:sticky;top:96px}
+}
+`;
+
 export default function MarketPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const mid = BigInt(id);
@@ -21,7 +31,7 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
   const [preset, setPreset] = useState<number | undefined>();
   const m = q.market;
 
-  if (!m) return <div className="card muted small" style={{ marginTop: 20 }}>{q.loading ? "Loading…" : "Market not found."}</div>;
+  if (!m) return <div className="shell"><div className="card muted small" style={{ marginTop: 20 }}>{q.loading ? "Loading…" : "Market not found."}</div></div>;
 
   const open = m.status === "Open" && now < m.cutoff;
   const hit = historyHitRate(m.ticker, m.edges);
@@ -31,20 +41,23 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
   const resultBps = posted ? Math.trunc(((Number(p.open1e8) - Number(p.prevClose1e8)) * 10_000) / Number(p.prevClose1e8)) : null;
 
   return (
-    <>
+    <div className="shell mshell">
+      <style>{MCSS}</style>
       <div className="row between" style={{ marginTop: 18 }}>
         <Link href="/" className="small muted" style={{ textDecoration: "none" }}>← Markets</Link>
         <span className="tiny muted">#{id} · fee {m.feeBps / 100}% of losing side only</span>
       </div>
       <div className="row" style={{ marginTop: 10 }}>
         <span className="ticker">{m.ticker}</span>
-        <h1 style={{ margin: 0, fontSize: 26 }}>{COMPANY[m.ticker] ?? m.ticker}</h1>
+        <h1 className="mtitle" style={{ margin: 0 }}>{COMPANY[m.ticker] ?? m.ticker}</h1>
       </div>
       <p className="muted small" style={{ margin: "6px 0 0" }}>
         {open ? <>Positions close in <b className="mono" style={{ color: "var(--text)" }}>{countdown(m.cutoff, now)}</b> ({fmtTime(m.cutoff)}), before the report after the bell. </> : <>Positions closed {fmtTime(m.cutoff)}. </>}
         The gap runs from the official close before the report to the official open after it.
       </p>
 
+      <div className="mgrid">
+      <div className="mleft">
       <div className="card" style={{ marginTop: 14 }}>
         <div className="whisper" style={{ marginTop: 0 }}>
           <div>
@@ -63,6 +76,12 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
         <div style={{ marginTop: 14 }}><GapChart ticker={m.ticker} impliedBps={q.impliedBps} result={resultBps} /></div>
       </div>
 
+      <div className="card mtl" style={{ marginTop: 16 }}>
+        <div className="caps" style={{ marginBottom: 12 }}>How this settles</div>
+        <Timeline market={m} proposal={p} disputeWindow={q.disputeWindow} bond={q.bond} now={now} onDone={() => q.refetch()} />
+      </div>
+      </div>
+      <div className="mright">
       <div className="row between" style={{ margin: "22px 2px 8px" }}>
         <span className="caps">Where it lands</span>
         <span className="tiny muted">crowd odds · past hit rate · pays</span>
@@ -90,15 +109,12 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
       {open && <div id="hedge"><Hedge market={m} onPick={(b, amt) => { setPick(b); setPreset(amt); }} /></div>}
 
       <Collect market={m} claimable={q.claimable} proposal={p} onDone={() => q.refetch()} />
-
-      <div className="card" style={{ marginTop: 16 }}>
-        <div className="caps" style={{ marginBottom: 12 }}>How this settles</div>
-        <Timeline market={m} proposal={p} disputeWindow={q.disputeWindow} bond={q.bond} now={now} onDone={() => q.refetch()} />
+      </div>
       </div>
 
       {open && pick !== null && (
         <StakeSheet market={m} bucket={pick} preset={preset} onClose={() => setPick(null)} onDone={() => { setPick(null); q.refetch(); }} />
       )}
-    </>
+    </div>
   );
 }

@@ -21,6 +21,11 @@ export function Header() {
     <header className="top">
       <div className="inner">
         <Link href="/" className="logo"><i />whisper</Link>
+        <nav className="navlinks">
+          <Link href="/#markets">Markets</Link>
+          <Link href="/#how">How it settles</Link>
+          <a href="/api/whisper" target="_blank" rel="noreferrer">Feed API</a>
+        </nav>
         <span className="grow" />
         {isConnected && deployment && (
           <>
