@@ -879,6 +879,156 @@
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1045810&type=8-K",
     "prices": "Yahoo Finance daily bars"
    }
+  },
+  "MU": {
+   "ticker": "MU",
+   "reports": [
+    {
+     "accession": "0000723125-26-000018",
+     "reportedAt": "2026-09-30T20:02:22.000Z",
+     "prevClose": 1065.11,
+     "open": 1054.08,
+     "moveBps": -103
+    },
+    {
+     "accession": "0000723125-26-000013",
+     "reportedAt": "2026-06-24T20:02:01.000Z",
+     "prevClose": 1048.51,
+     "open": 1233,
+     "moveBps": 1759
+    },
+    {
+     "accession": "0000723125-26-000004",
+     "reportedAt": "2026-03-18T20:02:14.000Z",
+     "prevClose": 461.73,
+     "open": 424.97,
+     "moveBps": -796
+    },
+    {
+     "accession": "0000723125-25-000044",
+     "reportedAt": "2025-12-17T21:03:26.000Z",
+     "prevClose": 225.52,
+     "open": 256.53,
+     "moveBps": 1375
+    },
+    {
+     "accession": "0000723125-25-000024",
+     "reportedAt": "2025-09-23T20:02:28.000Z",
+     "prevClose": 166.41,
+     "open": 165.08,
+     "moveBps": -79
+    },
+    {
+     "accession": "0000723125-25-000019",
+     "reportedAt": "2025-06-25T20:03:10.000Z",
+     "prevClose": 127.25,
+     "open": 129.53,
+     "moveBps": 179
+    },
+    {
+     "accession": "0000723125-25-000006",
+     "reportedAt": "2025-03-20T20:00:55.000Z",
+     "prevClose": 103,
+     "open": 98.2,
+     "moveBps": -466
+    },
+    {
+     "accession": "0000723125-24-000046",
+     "reportedAt": "2024-12-18T21:00:20.000Z",
+     "prevClose": 103.9,
+     "open": 90.08,
+     "moveBps": -1330
+    },
+    {
+     "accession": "0000723125-24-000023",
+     "reportedAt": "2024-09-25T20:00:27.000Z",
+     "prevClose": 95.77,
+     "open": 113.1,
+     "moveBps": 1809
+    },
+    {
+     "accession": "0000723125-24-000016",
+     "reportedAt": "2024-06-26T20:00:36.000Z",
+     "prevClose": 142.36,
+     "open": 135.79,
+     "moveBps": -461
+    },
+    {
+     "accession": "0000723125-24-000004",
+     "reportedAt": "2024-03-20T20:00:45.000Z",
+     "prevClose": 96.25,
+     "open": 113.37,
+     "moveBps": 1778
+    },
+    {
+     "accession": "0000723125-23-000071",
+     "reportedAt": "2023-12-20T21:00:33.000Z",
+     "prevClose": 78.69,
+     "open": 85,
+     "moveBps": 801
+    },
+    {
+     "accession": "0000723125-23-000051",
+     "reportedAt": "2023-09-27T20:00:28.000Z",
+     "prevClose": 68.21,
+     "open": 65.97,
+     "moveBps": -328
+    },
+    {
+     "accession": "0000723125-23-000038",
+     "reportedAt": "2023-06-28T20:00:29.000Z",
+     "prevClose": 67.07,
+     "open": 67.84,
+     "moveBps": 114
+    },
+    {
+     "accession": "0000723125-23-000018",
+     "reportedAt": "2023-03-28T20:01:45.000Z",
+     "prevClose": 59.28,
+     "open": 60.91,
+     "moveBps": 274
+    },
+    {
+     "accession": "0000723125-22-000070",
+     "reportedAt": "2022-12-21T21:00:43.000Z",
+     "prevClose": 51.19,
+     "open": 49.5,
+     "moveBps": -330
+    },
+    {
+     "accession": "0000723125-22-000044",
+     "reportedAt": "2022-09-29T20:00:31.000Z",
+     "prevClose": 50.01,
+     "open": 50.54,
+     "moveBps": 105
+    },
+    {
+     "accession": "0000723125-22-000034",
+     "reportedAt": "2022-06-30T20:00:27.000Z",
+     "prevClose": 55.28,
+     "open": 53.29,
+     "moveBps": -359
+    },
+    {
+     "accession": "0000723125-22-000012",
+     "reportedAt": "2022-03-29T20:00:37.000Z",
+     "prevClose": 82.05,
+     "open": 84.3,
+     "moveBps": 274
+    },
+    {
+     "accession": "0000723125-21-000086",
+     "reportedAt": "2021-12-20T21:00:41.000Z",
+     "prevClose": 82.03,
+     "open": 88.99,
+     "moveBps": 848
+    }
+   ],
+   "avgAbsMoveBps": 678,
+   "source": {
+    "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=723125&type=8-K",
+    "prices": "Yahoo Finance daily bars"
+   }
   }
  }
 }

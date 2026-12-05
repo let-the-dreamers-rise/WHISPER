@@ -1,9 +1,10 @@
 {
   "_note": "Earnings markets. Times are UTC. cutoff = 15:30 ET on report day (positions close before an after-close report). reportBy = next open 9:30 ET. Edges in bps of close-to-next-open move.",
   "markets": [
-    { "ticker": "CRM",  "cutoff": "2026-12-02T20:30:00Z", "reportBy": "2026-12-03T14:30:00Z", "settleBy": "2026-12-05T14:30:00Z", "edges": [-800, -400, 0, 400, 800], "feeBps": 200, "confirmed": true },
-    { "ticker": "AVGO", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true },
-    { "ticker": "ORCL", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": false },
-    { "ticker": "ADBE", "cutoff": "2026-12-10T20:30:00Z", "reportBy": "2026-12-11T14:30:00Z", "settleBy": "2026-12-13T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": false }
+    {"ticker": "CRM", "cutoff": "2026-12-02T20:30:00Z", "reportBy": "2026-12-03T14:30:00Z", "settleBy": "2026-12-05T14:30:00Z", "edges": [-800, -400, 0, 400, 800], "feeBps": 200, "confirmed": true},
+    {"ticker": "AVGO", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true},
+    {"ticker": "ORCL", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": false},
+    {"ticker": "ADBE", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true},
+    {"ticker": "MU", "cutoff": "2026-12-17T20:30:00Z", "reportBy": "2026-12-18T14:30:00Z", "settleBy": "2026-12-20T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true}
   ]
 }

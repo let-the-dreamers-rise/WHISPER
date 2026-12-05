@@ -14,6 +14,7 @@ export const ISSUERS: Record<string, { cik: number; b20: `0x${string}` }> = {
   CRM: { cik: 1108524, b20: "0xB2000000000000000000006432a3a7991e718DBB" },
   MRVL: { cik: 1835632, b20: "0xB200000000000000000000eC3c4c7395Cc609813" },
   NVDA: { cik: 1045810, b20: "0xb20000000000000000000078ee7ce2fE4908108C" },
+  MU: { cik: 723125, b20: "0xb200000000000000000000Fd2f87532B90095211" },
 };
 
 export type Filing = { accession: string; acceptedAt: number; url: string; items: string };

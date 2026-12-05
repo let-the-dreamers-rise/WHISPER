@@ -37,6 +37,7 @@ export function Footer() {
           <a href={scan(dep?.markets)} target="_blank" rel="noreferrer">Markets contract ↗</a>
           <a href={dep?.markets ? `https://repo.sourcify.dev/84532/${dep.markets}` : "#"} target="_blank" rel="noreferrer">Verified source ↗</a>
           <a href="/evidence/84532-1.json" target="_blank" rel="noreferrer">Latest evidence ↗</a>
+          <a href={scan((dep as any)?.timelock)} target="_blank" rel="noreferrer">24h public timelock ↗</a>
         </div>
         <div>
           <h4>Rules</h4>
