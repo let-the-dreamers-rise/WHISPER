@@ -6,15 +6,17 @@ import { wagmiConfig } from "./config";
 export type Call = { address: Address; abi: Abi | readonly unknown[]; functionName: string; args?: readonly unknown[] };
 
 /**
- * One tap on a Coinbase Smart Wallet: approve + action go out as a single batched call (EIP-5792).
- * Other wallets fall back to one transaction per call.
+ * One tap on a Coinbase Smart Wallet: faucet + approve + action go out as a single batched call
+ * (EIP-5792), and Whisper's own paymaster (ERC-7677, /api/paymaster) pays the gas, so a new user
+ * needs no ETH at all. Other wallets fall back to one transaction per call.
  */
 export async function run(calls: Call[]) {
   const { connector } = getAccount(wagmiConfig);
-  if (calls.length > 1 && connector?.id === "coinbaseWalletSDK") {
+  if (connector?.id === "coinbaseWalletSDK") {
     try {
       const { id } = await sendCalls(wagmiConfig, {
         calls: calls.map((c) => ({ to: c.address, abi: c.abi as Abi, functionName: c.functionName, args: c.args })) as any,
+        capabilities: { paymasterService: { url: `${window.location.origin}/api/paymaster` } },
       });
       const s = await waitForCallsStatus(wagmiConfig, { id });
       if (s.status !== "success") throw new Error("Transaction failed");

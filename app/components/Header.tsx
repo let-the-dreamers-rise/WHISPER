@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useAccount, useConnect, useDisconnect, useReadContract, useWriteContract, useWaitForTransactionReceipt } from "wagmi";
+import { useState } from "react";
+import { useAccount, useConnect, useDisconnect, useReadContract } from "wagmi";
 import { deployment, usdcAbi } from "@/lib/config";
 import { usdc } from "@/lib/math";
 import { useNow } from "@/lib/hooks";
 import { Attest } from "./Attest";
+import { run } from "@/lib/tx";
 
 export function Header() {
   const { address, isConnected } = useAccount();
@@ -13,8 +15,7 @@ export function Header() {
   const now = useNow(10_000);
   const bal = useReadContract({ address: deployment?.usdc, abi: usdcAbi, functionName: "balanceOf", args: address ? [address] : undefined, query: { enabled: !!address && !!deployment, refetchInterval: 6000 } });
   const last = useReadContract({ address: deployment?.usdc, abi: usdcAbi, functionName: "lastDrip", args: address ? [address] : undefined, query: { enabled: !!address && !!deployment } });
-  const drip = useWriteContract();
-  const wait = useWaitForTransactionReceipt({ hash: drip.data });
+  const [dripping, setDripping] = useState(false);
   const canDrip = last.data !== undefined && now >= Number(last.data) + 12 * 3600;
 
   return (
@@ -31,9 +32,12 @@ export function Header() {
           <>
             <span className="mono small" title="Test USDC (no real value)">{bal.data !== undefined ? usdc(bal.data, 0) : "…"} <span className="muted">tUSDC</span></span>
             {canDrip && (
-              <button className="btn" disabled={drip.isPending || wait.isLoading}
-                onClick={() => drip.writeContract({ address: deployment!.usdc, abi: usdcAbi, functionName: "faucet" }, { onSuccess: () => setTimeout(() => { bal.refetch(); last.refetch(); }, 2500) })}>
-                {drip.isPending || wait.isLoading ? "…" : "+100"}
+              <button className="btn" disabled={dripping} title="Claim 100 test USDC, gas paid by Whisper"
+                onClick={async () => {
+                  setDripping(true);
+                  try { await run([{ address: deployment!.usdc, abi: usdcAbi, functionName: "faucet", args: [] }]); bal.refetch(); last.refetch(); } catch {} finally { setDripping(false); }
+                }}>
+                {dripping ? "…" : "+100"}
               </button>
             )}
           </>
