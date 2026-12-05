@@ -31,6 +31,7 @@ export function Footer() {
           <Link href="/#markets">Markets</Link>
           <Link href="/#how">How it settles</Link>
           <a href="/api/whisper" target="_blank" rel="noreferrer">Whisper feed (JSON)</a>
+          <a href="/embed-demo.html" target="_blank" rel="noreferrer">Embed in your app</a>
         </div>
         <div>
           <h4>Proof</h4>
