@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useMarkets, useNow } from "@/lib/hooks";
-import { COMPANY, PRE_OPEN } from "@/lib/config";
+import { COMPANY } from "@/lib/config";
 import { countdown, fmtTime, historyOf, usdc, type Market } from "@/lib/math";
 import { GapChart } from "@/components/GapChart";
 import { Hero } from "@/components/Hero";
@@ -119,7 +119,7 @@ export default function Home() {
               </div>
               <div style={{ marginTop: 14 }}><GapChart ticker={c.ticker} impliedBps={null} height={70} /></div>
               <div className="tiny muted" style={{ marginTop: 10 }}>
-                {PRE_OPEN.has(c.ticker) ? "Reports before the open · positions close" : "Expected after the bell"} {fmtTime(Math.floor(Date.parse(c.cutoff) / 1000))} · history ±{((historyOf(c.ticker).avgAbsMoveBps ?? 0) / 100).toFixed(1)}%
+                Expected after the bell {fmtTime(Math.floor(Date.parse(c.cutoff) / 1000))} · history ±{((historyOf(c.ticker).avgAbsMoveBps ?? 0) / 100).toFixed(1)}%
               </div>
             </div>
           ))}

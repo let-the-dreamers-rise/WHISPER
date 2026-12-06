@@ -1,7 +1,9 @@
 // Opens the earnings markets listed in agent/markets.json that are not open yet.
 //   DEPLOYER_KEY=0x.. RPC=https://sepolia.base.org npx tsx scripts/create-markets.ts [TICKER ...]
+// Once WhisperTimelock owns the markets contract, this schedules createMarket on the timelock
+// instead (public, 24h ahead), and `... create-markets.ts execute TICKER` runs it once it's ready.
 import { readFileSync } from "node:fs";
-import { createPublicClient, createWalletClient, http, type Address, type Hex } from "viem";
+import { createPublicClient, createWalletClient, encodeFunctionData, http, keccak256, stringToBytes, zeroHash, type Address, type Hex } from "viem";
 import { privateKeyToAccount } from "viem/accounts";
 import { baseSepolia, hardhat } from "viem/chains";
 
@@ -20,7 +22,11 @@ async function main() {
   const wallet = createWalletClient({ account, chain, transport: http(RPC) });
   const d = JSON.parse(readFileSync(`deployments/${chainId}.json`, "utf8"));
   const markets = d.markets as Address;
-  const only = process.argv.slice(2);
+  const execMode = process.argv[2] === "execute";
+  const only = process.argv.slice(execMode ? 3 : 2);
+  const owner = ((await pub.readContract({ address: markets, abi, functionName: "owner" })) as string).toLowerCase();
+  const viaTimelock = !!d.timelock && owner === String(d.timelock).toLowerCase();
+  const TL = viaTimelock ? JSON.parse(readFileSync("artifacts/contracts/Governance.sol/WhisperTimelock.json", "utf8")).abi : null;
 
   const count = (await pub.readContract({ address: markets, abi, functionName: "marketCount" })) as bigint;
   const open = new Set<string>();
@@ -35,10 +41,23 @@ async function main() {
     if (ts(c.cutoff) <= chainNow) { console.log(`${c.ticker}: cutoff passed, skipped`); continue; }
     const stock = d.stocks[c.ticker] as Address;
     if (!stock) { console.log(`${c.ticker}: no mirror stock deployed, skipped`); continue; }
-    const hash = await wallet.writeContract({
-      address: markets, abi, functionName: "createMarket",
-      args: [c.ticker, stock, ts(c.cutoff), ts(c.reportBy), ts(c.settleBy), c.edges, c.feeBps],
-    } as any);
+    const args = [c.ticker, stock, ts(c.cutoff), ts(c.reportBy), ts(c.settleBy), c.edges, c.feeBps];
+    let hash: Hex;
+    if (viaTimelock) {
+      const data = encodeFunctionData({ abi, functionName: "createMarket", args } as any);
+      const salt = keccak256(stringToBytes(`whisper-market-${c.ticker}-${c.cutoff}`));
+      const op = [markets, 0n, data, zeroHash, salt] as const;
+      if (execMode) {
+        hash = await wallet.writeContract({ address: d.timelock, abi: TL, functionName: "execute", args: op } as any);
+      } else {
+        const delay = (await pub.readContract({ address: d.timelock, abi: TL, functionName: "getMinDelay" })) as bigint;
+        if (ts(c.cutoff) <= chainNow + delay) { console.log(`${c.ticker}: cutoff is inside the timelock delay, skipped`); continue; }
+        hash = await wallet.writeContract({ address: d.timelock, abi: TL, functionName: "schedule", args: [...op, delay] } as any);
+        console.log(`${c.ticker}: scheduled; run with 'execute ${c.ticker}' after ${new Date(Number(chainNow + delay) * 1000).toISOString()}`);
+      }
+    } else {
+      hash = await wallet.writeContract({ address: markets, abi, functionName: "createMarket", args } as any);
+    }
     const r = await pub.waitForTransactionReceipt({ hash });
     console.log(`${c.ticker}: ${r.status} ${hash}`);
   }

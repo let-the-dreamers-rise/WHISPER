@@ -2,7 +2,7 @@
 import { use, useState } from "react";
 import Link from "next/link";
 import { useAccount } from "wagmi";
-import { COMPANY, PRE_OPEN } from "@/lib/config";
+import { COMPANY } from "@/lib/config";
 import { useMarket, useNow } from "@/lib/hooks";
 import { bucketLabel, countdown, fmtTime, historyHitRate, historyOf, multiple, pct, usdc } from "@/lib/math";
 import { GapChart } from "@/components/GapChart";
@@ -10,6 +10,9 @@ import { StakeSheet } from "@/components/StakeSheet";
 import { Timeline } from "@/components/Timeline";
 import { Collect } from "@/components/Collect";
 import { Hedge } from "@/components/Hedge";
+
+/** Companies that report before the opening bell (positions close the evening before). */
+const PRE_OPEN = new Set(["CHWY"]);
 
 const MCSS = `
 .mshell{max-width:1180px}

@@ -1,10 +1,12 @@
 {
   "name": "whisper",
   "version": "1.0.0",
-  "description": "",
+  "description": "Earnings-gap markets on Base, settled from the SEC filing and the official open",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "hardhat test",
+    "test:e2e": "node --test e2e/journeys.test.mjs",
+    "settle": "tsx agent/settler.ts once"
   },
   "keywords": [],
   "author": "",
