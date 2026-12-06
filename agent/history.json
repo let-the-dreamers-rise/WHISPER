@@ -1029,6 +1029,463 @@
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=723125&type=8-K",
     "prices": "Yahoo Finance daily bars"
    }
+  },
+  "NKE": {
+   "ticker": "NKE",
+   "reports": [
+    {
+     "accession": "0000320187-26-000184",
+     "reportedAt": "2026-10-01T20:15:15.000Z",
+     "prevClose": 35.15,
+     "open": 32.55,
+     "moveBps": -739
+    },
+    {
+     "accession": "0000320187-26-000076",
+     "reportedAt": "2026-06-30T20:15:28.000Z",
+     "prevClose": 41.05,
+     "open": 41.4,
+     "moveBps": 85
+    },
+    {
+     "accession": "0000320187-26-000070",
+     "reportedAt": "2026-06-23T20:24:58.000Z",
+     "prevClose": 42.38,
+     "open": 42.04,
+     "moveBps": -80
+    },
+    {
+     "accession": "0000320187-26-000026",
+     "reportedAt": "2026-03-31T20:15:22.000Z",
+     "prevClose": 52.82,
+     "open": 46.56,
+     "moveBps": -1185
+    },
+    {
+     "accession": "0000320187-25-000138",
+     "reportedAt": "2025-12-18T21:15:38.000Z",
+     "prevClose": 65.63,
+     "open": 59.2,
+     "moveBps": -979
+    },
+    {
+     "accession": "0000320187-25-000091",
+     "reportedAt": "2025-09-30T20:15:31.000Z",
+     "prevClose": 69.73,
+     "open": 74.35,
+     "moveBps": 662
+    },
+    {
+     "accession": "0000320187-25-000034",
+     "reportedAt": "2025-06-26T20:18:10.000Z",
+     "prevClose": 62.54,
+     "open": 69.79,
+     "moveBps": 1159
+    },
+    {
+     "accession": "0000320187-25-000011",
+     "reportedAt": "2025-03-20T20:16:53.000Z",
+     "prevClose": 71.86,
+     "open": 66.59,
+     "moveBps": -733
+    },
+    {
+     "accession": "0000320187-24-000069",
+     "reportedAt": "2024-12-19T21:15:58.000Z",
+     "prevClose": 77.1,
+     "open": 75.96,
+     "moveBps": -147
+    },
+    {
+     "accession": "0000320187-24-000062",
+     "reportedAt": "2024-10-01T20:15:25.000Z",
+     "prevClose": 89.13,
+     "open": 82.89,
+     "moveBps": -700
+    },
+    {
+     "accession": "0000320187-24-000028",
+     "reportedAt": "2024-06-27T20:16:39.000Z",
+     "prevClose": 94.19,
+     "open": 77.13,
+     "moveBps": -1811
+    },
+    {
+     "accession": "0000320187-24-000013",
+     "reportedAt": "2024-03-21T20:16:07.000Z",
+     "prevClose": 100.82,
+     "open": 93.85,
+     "moveBps": -691
+    },
+    {
+     "accession": "0000320187-23-000054",
+     "reportedAt": "2023-12-21T21:15:23.000Z",
+     "prevClose": 122.53,
+     "open": 108.26,
+     "moveBps": -1164
+    },
+    {
+     "accession": "0000320187-23-000048",
+     "reportedAt": "2023-09-28T20:16:43.000Z",
+     "prevClose": 89.63,
+     "open": 99.37,
+     "moveBps": 1086
+    },
+    {
+     "accession": "0000320187-23-000026",
+     "reportedAt": "2023-06-29T20:17:38.000Z",
+     "prevClose": 113.37,
+     "open": 111.59,
+     "moveBps": -157
+    },
+    {
+     "accession": "0000320187-23-000009",
+     "reportedAt": "2023-03-21T20:16:21.000Z",
+     "prevClose": 125.61,
+     "open": 123.66,
+     "moveBps": -155
+    },
+    {
+     "accession": "0000320187-22-000061",
+     "reportedAt": "2022-12-20T21:16:32.000Z",
+     "prevClose": 103.21,
+     "open": 116.76,
+     "moveBps": 1312
+    },
+    {
+     "accession": "0000320187-22-000054",
+     "reportedAt": "2022-09-29T20:12:54.000Z",
+     "prevClose": 95.33,
+     "open": 83.3,
+     "moveBps": -1261
+    },
+    {
+     "accession": "0000320187-22-000029",
+     "reportedAt": "2022-06-27T20:16:45.000Z",
+     "prevClose": 110.5,
+     "open": 108.2,
+     "moveBps": -208
+    },
+    {
+     "accession": "0000320187-22-000014",
+     "reportedAt": "2022-03-21T20:18:29.000Z",
+     "prevClose": 130.19,
+     "open": 137.28,
+     "moveBps": 544
+    },
+    {
+     "accession": "0000320187-21-000055",
+     "reportedAt": "2021-12-20T21:16:46.000Z",
+     "prevClose": 156.98,
+     "open": 166.69,
+     "moveBps": 618
+    }
+   ],
+   "avgAbsMoveBps": 737,
+   "source": {
+    "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=320187&type=8-K",
+    "prices": "Yahoo Finance daily bars"
+   }
+  },
+  "LULU": {
+   "ticker": "LULU",
+   "reports": [
+    {
+     "accession": "0001397187-26-000126",
+     "reportedAt": "2026-09-03T20:07:59.000Z",
+     "prevClose": 121.77,
+     "open": 98.15,
+     "moveBps": -1939
+    },
+    {
+     "accession": "0001397187-26-000077",
+     "reportedAt": "2026-06-04T20:09:31.000Z",
+     "prevClose": 124.92,
+     "open": 110.43,
+     "moveBps": -1159
+    },
+    {
+     "accession": "0001397187-26-000019",
+     "reportedAt": "2026-03-17T20:12:26.000Z",
+     "prevClose": 159.27,
+     "open": 158.04,
+     "moveBps": -77
+    },
+    {
+     "accession": "0001397187-25-000054",
+     "reportedAt": "2025-12-11T21:08:54.000Z",
+     "prevClose": 187.01,
+     "open": 204.58,
+     "moveBps": 939
+    },
+    {
+     "accession": "0001397187-25-000038",
+     "reportedAt": "2025-09-04T20:10:29.000Z",
+     "prevClose": 206.09,
+     "open": 165.14,
+     "moveBps": -1986
+    },
+    {
+     "accession": "0001397187-25-000026",
+     "reportedAt": "2025-06-05T20:10:27.000Z",
+     "prevClose": 330.78,
+     "open": 271.18,
+     "moveBps": -1801
+    },
+    {
+     "accession": "0001397187-25-000012",
+     "reportedAt": "2025-03-27T20:10:00.000Z",
+     "prevClose": 341.53,
+     "open": 301.05,
+     "moveBps": -1185
+    },
+    {
+     "accession": "0001397187-24-000040",
+     "reportedAt": "2024-12-05T21:11:50.000Z",
+     "prevClose": 344.81,
+     "open": 377,
+     "moveBps": 933
+    },
+    {
+     "accession": "0001397187-24-000033",
+     "reportedAt": "2024-08-29T20:13:03.000Z",
+     "prevClose": 259.01,
+     "open": 269.06,
+     "moveBps": 388
+    },
+    {
+     "accession": "0001397187-24-000023",
+     "reportedAt": "2024-06-05T20:10:16.000Z",
+     "prevClose": 308.27,
+     "open": 337.01,
+     "moveBps": 932
+    },
+    {
+     "accession": "0001397187-24-000009",
+     "reportedAt": "2024-03-21T20:09:39.000Z",
+     "prevClose": 478.84,
+     "open": 416.25,
+     "moveBps": -1307
+    },
+    {
+     "accession": "0001397187-23-000051",
+     "reportedAt": "2023-12-07T21:09:26.000Z",
+     "prevClose": 464.67,
+     "open": 455.88,
+     "moveBps": -189
+    },
+    {
+     "accession": "0001397187-23-000043",
+     "reportedAt": "2023-08-31T20:09:42.000Z",
+     "prevClose": 381.26,
+     "open": 393,
+     "moveBps": 307
+    },
+    {
+     "accession": "0001397187-23-000026",
+     "reportedAt": "2023-06-01T20:10:31.000Z",
+     "prevClose": 328.35,
+     "open": 378.23,
+     "moveBps": 1519
+    },
+    {
+     "accession": "0001397187-23-000011",
+     "reportedAt": "2023-03-28T20:10:44.000Z",
+     "prevClose": 320.31,
+     "open": 366.25,
+     "moveBps": 1434
+    },
+    {
+     "accession": "0001397187-22-000048",
+     "reportedAt": "2022-12-08T21:08:15.000Z",
+     "prevClose": 374.51,
+     "open": 344.13,
+     "moveBps": -811
+    },
+    {
+     "accession": "0001397187-22-000039",
+     "reportedAt": "2022-09-01T20:10:00.000Z",
+     "prevClose": 294.45,
+     "open": 326.4,
+     "moveBps": 1085
+    },
+    {
+     "accession": "0001397187-22-000030",
+     "reportedAt": "2022-06-02T20:09:48.000Z",
+     "prevClose": 302.58,
+     "open": 303.45,
+     "moveBps": 28
+    },
+    {
+     "accession": "0001397187-22-000013",
+     "reportedAt": "2022-03-29T20:12:08.000Z",
+     "prevClose": 343.97,
+     "open": 370,
+     "moveBps": 756
+    },
+    {
+     "accession": "0001397187-21-000038",
+     "reportedAt": "2021-12-09T21:10:55.000Z",
+     "prevClose": 416.92,
+     "open": 410,
+     "moveBps": -165
+    }
+   ],
+   "avgAbsMoveBps": 947,
+   "source": {
+    "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1397187&type=8-K",
+    "prices": "Yahoo Finance daily bars"
+   }
+  },
+  "CHWY": {
+   "ticker": "CHWY",
+   "reports": [
+    {
+     "accession": "0001628280-26-061011",
+     "reportedAt": "2026-09-09T11:04:35.000Z",
+     "prevClose": 23.27,
+     "open": 21.85,
+     "moveBps": -610
+    },
+    {
+     "accession": "0001628280-26-042058",
+     "reportedAt": "2026-06-10T11:04:35.000Z",
+     "prevClose": 20.4,
+     "open": 20.12,
+     "moveBps": -137
+    },
+    {
+     "accession": "0001766502-26-000033",
+     "reportedAt": "2026-03-25T11:05:14.000Z",
+     "prevClose": 23.45,
+     "open": 25.95,
+     "moveBps": 1068
+    },
+    {
+     "accession": "0001766502-25-000058",
+     "reportedAt": "2025-12-10T12:05:14.000Z",
+     "prevClose": 34.84,
+     "open": 37.2,
+     "moveBps": 677
+    },
+    {
+     "accession": "0001766502-25-000038",
+     "reportedAt": "2025-09-10T11:03:43.000Z",
+     "prevClose": 42.1,
+     "open": 37.11,
+     "moveBps": -1185
+    },
+    {
+     "accession": "0001766502-25-000028",
+     "reportedAt": "2025-06-11T11:03:38.000Z",
+     "prevClose": 45.79,
+     "open": 41.65,
+     "moveBps": -904
+    },
+    {
+     "accession": "0001766502-25-000013",
+     "reportedAt": "2025-03-26T11:04:15.000Z",
+     "prevClose": 33.61,
+     "open": 34.45,
+     "moveBps": 249
+    },
+    {
+     "accession": "0001766502-24-000052",
+     "reportedAt": "2024-12-04T12:04:45.000Z",
+     "prevClose": 33.62,
+     "open": 30.81,
+     "moveBps": -835
+    },
+    {
+     "accession": "0001766502-24-000046",
+     "reportedAt": "2024-08-28T11:03:19.000Z",
+     "prevClose": 25.86,
+     "open": 26.25,
+     "moveBps": 150
+    },
+    {
+     "accession": "0001766502-24-000018",
+     "reportedAt": "2024-05-29T11:04:00.000Z",
+     "prevClose": 16.91,
+     "open": 19.33,
+     "moveBps": 1431
+    },
+    {
+     "accession": "0001766502-24-000012",
+     "reportedAt": "2024-03-20T20:05:09.000Z",
+     "prevClose": 17.74,
+     "open": 16.75,
+     "moveBps": -558
+    },
+    {
+     "accession": "0001766502-23-000042",
+     "reportedAt": "2023-12-06T21:04:19.000Z",
+     "prevClose": 19.35,
+     "open": 17.02,
+     "moveBps": -1203
+    },
+    {
+     "accession": "0001766502-23-000036",
+     "reportedAt": "2023-08-30T20:04:34.000Z",
+     "prevClose": 27.33,
+     "open": 25,
+     "moveBps": -852
+    },
+    {
+     "accession": "0001766502-23-000025",
+     "reportedAt": "2023-05-31T20:03:44.000Z",
+     "prevClose": 29.49,
+     "open": 35.42,
+     "moveBps": 2012
+    },
+    {
+     "accession": "0001766502-23-000009",
+     "reportedAt": "2023-03-22T20:03:44.000Z",
+     "prevClose": 37.76,
+     "open": 36.2,
+     "moveBps": -413
+    },
+    {
+     "accession": "0001766502-22-000041",
+     "reportedAt": "2022-12-08T21:03:59.000Z",
+     "prevClose": 41.97,
+     "open": 40.31,
+     "moveBps": -395
+    },
+    {
+     "accession": "0001766502-22-000032",
+     "reportedAt": "2022-08-30T20:04:10.000Z",
+     "prevClose": 37.39,
+     "open": 34.08,
+     "moveBps": -885
+    },
+    {
+     "accession": "0001766502-22-000016",
+     "reportedAt": "2022-06-01T20:03:58.000Z",
+     "prevClose": 23.49,
+     "open": 27.09,
+     "moveBps": 1532
+    },
+    {
+     "accession": "0001766502-22-000007",
+     "reportedAt": "2022-03-29T20:04:29.000Z",
+     "prevClose": 51,
+     "open": 43.9,
+     "moveBps": -1392
+    },
+    {
+     "accession": "0001766502-21-000031",
+     "reportedAt": "2021-12-09T21:04:15.000Z",
+     "prevClose": 56.3,
+     "open": 50.3,
+     "moveBps": -1065
+    }
+   ],
+   "avgAbsMoveBps": 878,
+   "source": {
+    "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1766502&type=8-K",
+    "prices": "Yahoo Finance daily bars"
+   }
   }
  }
 }

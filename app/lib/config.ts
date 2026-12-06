@@ -31,12 +31,15 @@ export const REAL_STOCKS: Record<string, Address> = {
   MRVL: "0xB200000000000000000000eC3c4c7395Cc609813",
   NVDA: "0xb20000000000000000000078ee7ce2fE4908108C",
   MU: "0xb200000000000000000000Fd2f87532B90095211",
+  NKE: "0xB20000000000000000000071F6c75C5892b09Beb",
+  LULU: "0xB200000000000000000000989dc22D3656717734",
+  CHWY: "0xb200000000000000000000A5E12a1842DfcDb118",
 };
 
-export const CIK: Record<string, number> = { AVGO: 1730168, ORCL: 1341439, ADBE: 796343, CRM: 1108524, MRVL: 1835632, NVDA: 1045810, MU: 723125 };
+export const CIK: Record<string, number> = { AVGO: 1730168, ORCL: 1341439, ADBE: 796343, CRM: 1108524, MRVL: 1835632, NVDA: 1045810, MU: 723125, NKE: 320187, LULU: 1397187, CHWY: 1766502 };
 
 export const COMPANY: Record<string, string> = {
-  AVGO: "Broadcom", ORCL: "Oracle", ADBE: "Adobe", CRM: "Salesforce", MRVL: "Marvell", NVDA: "Nvidia", MU: "Micron",
+  AVGO: "Broadcom", ORCL: "Oracle", ADBE: "Adobe", CRM: "Salesforce", MRVL: "Marvell", NVDA: "Nvidia", MU: "Micron", NKE: "Nike", LULU: "Lululemon", CHWY: "Chewy",
 };
 
 export const usdcAbi = [
