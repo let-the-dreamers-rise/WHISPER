@@ -2,7 +2,7 @@
 import { use, useState } from "react";
 import Link from "next/link";
 import { useAccount } from "wagmi";
-import { COMPANY } from "@/lib/config";
+import { COMPANY, PRE_OPEN } from "@/lib/config";
 import { useMarket, useNow } from "@/lib/hooks";
 import { bucketLabel, countdown, fmtTime, historyHitRate, historyOf, multiple, pct, usdc } from "@/lib/math";
 import { GapChart } from "@/components/GapChart";
@@ -52,7 +52,7 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
         <h1 className="mtitle" style={{ margin: 0 }}>{COMPANY[m.ticker] ?? m.ticker}</h1>
       </div>
       <p className="muted small" style={{ margin: "6px 0 0" }}>
-        {open ? <>Positions close in <b className="mono" style={{ color: "var(--text)" }}>{countdown(m.cutoff, now)}</b> ({fmtTime(m.cutoff)}), before the report after the bell. </> : <>Positions closed {fmtTime(m.cutoff)}. </>}
+        {open ? <>Positions close in <b className="mono" style={{ color: "var(--text)" }}>{countdown(m.cutoff, now)}</b> ({fmtTime(m.cutoff)}), {PRE_OPEN.has(m.ticker) ? "the evening before a report that lands before the opening bell" : "before the report after the bell"}. </> : <>Positions closed {fmtTime(m.cutoff)}. </>}
         The gap runs from the official close before the report to the official open after it.
       </p>
 

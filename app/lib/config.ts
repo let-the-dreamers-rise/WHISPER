@@ -38,6 +38,9 @@ export const REAL_STOCKS: Record<string, Address> = {
 
 export const CIK: Record<string, number> = { AVGO: 1730168, ORCL: 1341439, ADBE: 796343, CRM: 1108524, MRVL: 1835632, NVDA: 1045810, MU: 723125, NKE: 320187, LULU: 1397187, CHWY: 1766502 };
 
+/** Companies that report before the opening bell (positions close the evening before). */
+export const PRE_OPEN = new Set(["CHWY"]);
+
 export const COMPANY: Record<string, string> = {
   AVGO: "Broadcom", ORCL: "Oracle", ADBE: "Adobe", CRM: "Salesforce", MRVL: "Marvell", NVDA: "Nvidia", MU: "Micron", NKE: "Nike", LULU: "Lululemon", CHWY: "Chewy",
 };
