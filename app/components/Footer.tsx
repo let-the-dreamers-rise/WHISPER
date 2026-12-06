@@ -28,10 +28,13 @@ export function Footer() {
         </div>
         <div>
           <h4>Product</h4>
-          <Link href="/#markets">Markets</Link>
-          <Link href="/#how">How it settles</Link>
-          <a href="/api/whisper" target="_blank" rel="noreferrer">Whisper feed (JSON)</a>
-          <a href="/embed-demo.html" target="_blank" rel="noreferrer">Embed in your app</a>
+          <Link href="/markets">Markets</Link>
+          <Link href="/hedge">Hedge your stocks</Link>
+          <Link href="/portfolio">Portfolio</Link>
+          <Link href="/results">Results</Link>
+          <Link href="/calendar">Earnings calendar</Link>
+          <Link href="/how">How it works</Link>
+          <Link href="/developers">Developers: feed + embed</Link>
         </div>
         <div>
           <h4>Proof</h4>

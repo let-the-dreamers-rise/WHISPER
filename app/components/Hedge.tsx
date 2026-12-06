@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { useAccount } from "wagmi";
 import { mainnet, REAL_STOCKS } from "@/lib/config";
-import { bucketLabel, bucketOf, historyOf, multiple, usd, type Market } from "@/lib/math";
+import { bucketLabel, bucketOf, hedgeMultiple, historyOf, usd, type Market } from "@/lib/math";
 
 const b20 = [
   { type: "function", name: "balanceOf", stateMutability: "view", inputs: [{ name: "a", type: "address" }], outputs: [{ type: "uint256" }] },
@@ -43,7 +43,7 @@ export function Hedge({ market: m, onPick }: { market: Market; onPick: (bucket: 
   const value = shares * px;
   const typical = h.avgAbsMoveBps ?? 0;
   const down = bucketOf(m.edges, -typical);
-  const mult = multiple(m, down, 1_000_000n) ?? 0;
+  const { mult, fromHistory } = hedgeMultiple(m, down);
   const loss = (value * typical) / 10_000;
   const stake = mult > 1 ? loss / (mult - 1) : 0;
 
@@ -67,7 +67,7 @@ export function Hedge({ market: m, onPick }: { market: Market; onPick: (bucket: 
           <div className="small">
             A typical {m.ticker} report moves it {(typical / 100).toFixed(1)}%. On {usd(value, 0)} that is about{" "}
             <b className="down">{usd(loss, 0)}</b> overnight. Backing <b>{bucketLabel(m.edges, down)}</b> with{" "}
-            <b className="mono">{stake.toFixed(0)}</b> tUSDC pays roughly that back if it happens.
+            <b className="mono">{stake.toFixed(0)}</b> tUSDC pays roughly that back if it happens{fromHistory ? " (sized at history odds, since few people have staked yet)" : ""}.
           </div>
           <button className="btn block" disabled={stake < 1} onClick={() => onPick(down, Math.max(1, Math.round(stake)))}>
             Cover it with {Math.max(1, Math.round(stake))} tUSDC

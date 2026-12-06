@@ -64,3 +64,16 @@ export function countdown(t: number, now: number) {
   const s = total % 60;
   return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m ${s}s`;
 }
+
+/**
+ * Payout multiple used to size a hedge. With money already in the market it is the live multiple;
+ * in a thin market (first in pays back only the stake) it falls back to the fair multiple implied by
+ * how often past reports landed in that range, after the fee. `fromHistory` says which one was used.
+ */
+export function hedgeMultiple(m: Pick<Market, "pools" | "total" | "feeBps" | "edges" | "ticker">, i: number, add = 1_000_000n) {
+  const live = multiple(m, i, add) ?? 0;
+  if (live > 1.05) return { mult: live, fromHistory: false };
+  const hit = historyHitRate(m.ticker, m.edges)[i] ?? 0;
+  const fair = hit > 0 ? Math.min(12, (1 - m.feeBps / 10_000) / hit) : 0;
+  return { mult: fair, fromHistory: true };
+}

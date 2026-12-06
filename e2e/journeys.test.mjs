@@ -128,3 +128,52 @@ test("phone: home and market pages don't scroll sideways", async () => {
     await ctx.close();
   }
 });
+
+test("every app page loads with the nav and no script errors", async () => {
+  for (const path of ["/markets", "/hedge", "/portfolio", "/results", "/calendar", "/developers", "/how"]) {
+    const { page, ctx, errors } = await open(path, { viewport: { width: 1360, height: 900 } });
+    await page.waitForSelector("h1", { timeout: 20_000 });
+    assert.equal(await page.locator('nav[aria-label="Main"] a[aria-current="page"]').count(), 1, `${path} nav`);
+    assert.deepEqual(errors, [], path);
+    await ctx.close();
+  }
+});
+
+test("markets: filter tabs and search narrow the list", async () => {
+  const { page, ctx } = await open("/markets", { viewport: { width: 1360, height: 900 } });
+  await page.waitForFunction(() => document.querySelectorAll(".grid3 > a").length > 0, null, { timeout: 25_000 });
+  await page.click('.tabs button:has-text("All")');
+  const all = await page.locator(".grid3 > a").count();
+  assert.ok(all >= 7);
+  await page.click('.tabs button:has-text("Settled")');
+  assert.ok((await page.locator(".grid3 > a").count()) < all);
+  await page.click('.tabs button:has-text("All")');
+  await page.fill(".search", "nike");
+  assert.equal(await page.locator(".grid3 > a").count(), 1);
+  await ctx.close();
+});
+
+test("hedge: typing shares sizes a cover across reports", async () => {
+  const { page, ctx } = await open("/hedge", { viewport: { width: 1360, height: 900 } });
+  await page.waitForSelector('input[aria-label="AVGO shares"]', { timeout: 25_000 });
+  await page.fill('input[aria-label="AVGO shares"]', "10");
+  await page.waitForTimeout(500);
+  const stats = await page.innerText(".stats");
+  const cost = Number(/COVER COSTS\s+(\d+)/i.exec(stats)?.[1]);
+  assert.ok(cost > 0, stats);
+  await ctx.close();
+});
+
+test("results: the browser re-hashes the evidence and it matches onchain", async () => {
+  const { page, ctx } = await open("/results", { viewport: { width: 1360, height: 900 } });
+  await page.click("text=Verify the evidence", { timeout: 25_000 });
+  await page.waitForSelector("text=/matches the hash committed onchain/", { timeout: 15_000 });
+  await ctx.close();
+});
+
+test("a market link can open a range with an amount filled in", async () => {
+  const { page, ctx } = await open("/m/2?b=1&amt=7", { viewport: { width: 1360, height: 900 } });
+  await page.waitForSelector(".sheet input.amt", { timeout: 25_000 });
+  assert.equal(await page.inputValue(".sheet input.amt"), "7");
+  await ctx.close();
+});

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useAccount, useConnect, useDisconnect, useReadContract } from "wagmi";
 import { deployment, usdcAbi } from "@/lib/config";
@@ -7,6 +8,23 @@ import { usdc } from "@/lib/math";
 import { useNow } from "@/lib/hooks";
 import { Attest } from "./Attest";
 import { run } from "@/lib/tx";
+
+const NAV = [["/markets", "Markets"], ["/hedge", "Hedge"], ["/portfolio", "Portfolio"], ["/results", "Results"], ["/calendar", "Calendar"], ["/developers", "Developers"], ["/how", "How it works"]] as const;
+const TABS = [["/markets", "Markets", "◎"], ["/hedge", "Hedge", "⛨"], ["/portfolio", "Portfolio", "▤"], ["/results", "Results", "✓"], ["/calendar", "Calendar", "▦"]] as const;
+const TABS_CSS = `
+.navlinks a.on{color:var(--text);background:var(--panel-2)}
+@media (max-width:1180px){.navlinks a:nth-child(n+6){display:none}}
+@media (max-width:900px){.navlinks a:nth-child(n+4){display:none}}
+.tabbar{display:none}
+@media (max-width:720px){
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;
+    background:rgba(13,16,24,.86);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line-2);border-radius:20px;padding:6px}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0;border-radius:14px;font-size:10.5px;font-weight:500;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
+  .tabbar a i{font-style:normal;font-size:16px;line-height:1}
+  .tabbar a.on{color:var(--text);background:var(--panel-2)}
+  body{padding-bottom:84px}
+}
+`;
 
 export function Header() {
   const { address, isConnected } = useAccount();
@@ -17,15 +35,15 @@ export function Header() {
   const last = useReadContract({ address: deployment?.usdc, abi: usdcAbi, functionName: "lastDrip", args: address ? [address] : undefined, query: { enabled: !!address && !!deployment } });
   const [dripping, setDripping] = useState(false);
   const canDrip = last.data !== undefined && now >= Number(last.data) + 12 * 3600;
+  const path = usePathname() ?? "/";
+  const on = (href: string) => path === href || (href === "/markets" && path.startsWith("/m/"));
 
   return (
     <header className="top">
       <div className="inner">
         <Link href="/" className="logo"><i />whisper</Link>
-        <nav className="navlinks">
-          <Link href="/#markets">Markets</Link>
-          <Link href="/#how">How it settles</Link>
-          <a href="/api/whisper" target="_blank" rel="noreferrer">Feed API</a>
+        <nav className="navlinks" aria-label="Main">
+          {NAV.map(([href, label]) => <Link key={href} href={href} className={on(href) ? "on" : ""} aria-current={on(href) ? "page" : undefined}>{label}</Link>)}
         </nav>
         <span className="grow" />
         {isConnected && deployment && (
@@ -51,6 +69,12 @@ export function Header() {
         )}
       </div>
       {isConnected && <Attest />}
+      <style>{TABS_CSS}</style>
+      <nav className="tabbar" aria-label="App">
+        {TABS.map(([href, label, icon]) => (
+          <Link key={href} href={href} className={on(href) ? "on" : ""} aria-current={on(href) ? "page" : undefined}><i aria-hidden>{icon}</i>{label}</Link>
+        ))}
+      </nav>
     </header>
   );
 }

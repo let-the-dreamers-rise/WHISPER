@@ -1,5 +1,5 @@
 "use client";
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useAccount } from "wagmi";
 import { COMPANY } from "@/lib/config";
@@ -33,6 +33,11 @@ export default function MarketPage({ params }: { params: Promise<{ id: string }>
   const [pick, setPick] = useState<number | null>(null);
   const [preset, setPreset] = useState<number | undefined>();
   const m = q.market;
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    const b = sp.get("b"), amt = Number(sp.get("amt"));
+    if (b !== null && !Number.isNaN(Number(b))) { setPick(Number(b)); if (amt > 0) setPreset(amt); }
+  }, []);
 
   if (!m) return <div className="shell"><div className="card muted small" style={{ marginTop: 20 }}>{q.loading ? "Loading…" : "Market not found."}</div></div>;
 
