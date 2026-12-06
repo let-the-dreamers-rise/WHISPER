@@ -18,6 +18,8 @@ export const ISSUERS: Record<string, { cik: number; b20: `0x${string}` }> = {
   NKE: { cik: 320187, b20: "0xB20000000000000000000071F6c75C5892b09Beb" },
   LULU: { cik: 1397187, b20: "0xB200000000000000000000989dc22D3656717734" },
   CHWY: { cik: 1766502, b20: "0xb200000000000000000000A5E12a1842DfcDb118" },
+  PL: { cik: 1836833, b20: "0xb200000000000000000000cb6b2f4e33f0471556" },
+  PLAY: { cik: 1525769, b20: "0xb20000000000000000000087d144f2c70cd1a5f6" },
 };
 
 export type Filing = { accession: string; acceptedAt: number; url: string; items: string };

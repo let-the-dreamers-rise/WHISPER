@@ -5,8 +5,10 @@
     {"ticker": "LULU", "cutoff": "2026-12-08T20:30:00Z", "reportBy": "2026-12-09T14:30:00Z", "settleBy": "2026-12-11T14:30:00Z", "edges": [-1600, -800, 0, 800, 1600], "feeBps": 200, "confirmed": true},
     {"ticker": "CHWY", "cutoff": "2026-12-08T20:30:00Z", "reportBy": "2026-12-09T14:30:00Z", "settleBy": "2026-12-11T14:30:00Z", "edges": [-1600, -800, 0, 800, 1600], "feeBps": 200, "confirmed": true},
     {"ticker": "AVGO", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true},
-    {"ticker": "ORCL", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": false},
     {"ticker": "ADBE", "cutoff": "2026-12-09T20:30:00Z", "reportBy": "2026-12-10T14:30:00Z", "settleBy": "2026-12-12T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true},
+    {"ticker": "PL", "cutoff": "2026-12-10T20:30:00Z", "reportBy": "2026-12-11T14:30:00Z", "settleBy": "2026-12-13T14:30:00Z", "edges": [-1600, -800, 0, 800, 1600], "feeBps": 200, "confirmed": true},
+    {"ticker": "ORCL", "cutoff": "2026-12-14T20:30:00Z", "reportBy": "2026-12-15T14:30:00Z", "settleBy": "2026-12-17T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": true},
+    {"ticker": "PLAY", "cutoff": "2026-12-14T20:30:00Z", "reportBy": "2026-12-15T14:30:00Z", "settleBy": "2026-12-17T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": true},
     {"ticker": "MU", "cutoff": "2026-12-17T20:30:00Z", "reportBy": "2026-12-18T14:30:00Z", "settleBy": "2026-12-20T14:30:00Z", "edges": [-1000, -500, 0, 500, 1000], "feeBps": 200, "confirmed": true},
     {"ticker": "NKE", "cutoff": "2026-12-17T20:30:00Z", "reportBy": "2026-12-18T14:30:00Z", "settleBy": "2026-12-20T14:30:00Z", "edges": [-1200, -600, 0, 600, 1200], "feeBps": 200, "confirmed": true}
   ]
