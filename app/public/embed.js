@@ -10,7 +10,7 @@
   var ticker = (me.getAttribute("data-ticker") || "").toUpperCase();
   var light = me.getAttribute("data-theme") === "light";
   var width = Number(me.getAttribute("data-width")) || 360;
-  var NAMES = { AVGO: "Broadcom", ORCL: "Oracle", ADBE: "Adobe", CRM: "Salesforce", MU: "Micron", NVDA: "Nvidia", MRVL: "Marvell" };
+  var NAMES = { AVGO: "Broadcom", ORCL: "Oracle", ADBE: "Adobe", CRM: "Salesforce", MU: "Micron", NVDA: "Nvidia", MRVL: "Marvell", LULU: "Lululemon", CHWY: "Chewy", NKE: "Nike" };
 
   var host = document.createElement("div");
   host.style.cssText = "display:block;max-width:" + width + "px;width:100%";

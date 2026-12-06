@@ -12,7 +12,16 @@ writeFileSync(`${out}abi.ts`, `export const marketsAbi = ${JSON.stringify(slim)}
 const deployments = {};
 for (const f of readdirSync(`${root}deployments`)) if (f.endsWith(".json") && (process.env.LOCAL || f !== "31337.json")) deployments[f.replace(".json", "")] = JSON.parse(readFileSync(`${root}deployments/${f}`, "utf8"));
 writeFileSync(`${out}deployments.json`, JSON.stringify(deployments, null, 1));
-writeFileSync(`${out}history.json`, JSON.stringify(JSON.parse(readFileSync(`${root}agent/history.json`, "utf8"))));
+// The app ships the 12 newest reports per ticker (avg recomputed over those), so the bundle stays small.
+const hist = JSON.parse(readFileSync(`${root}agent/history.json`, "utf8"));
+for (const t of Object.keys(hist.data)) {
+  const h = hist.data[t];
+  h.reports = [...h.reports].sort((a, b) => b.reportedAt.localeCompare(a.reportedAt)).slice(0, 12)
+    .map((r) => ({ ...r, prevClose: Math.round(r.prevClose * 100) / 100, open: Math.round(r.open * 100) / 100 }));
+  h.avgAbsMoveBps = h.reports.length ? Math.round(h.reports.reduce((s, r) => s + Math.abs(r.moveBps), 0) / h.reports.length) : null;
+  delete h.source;
+}
+writeFileSync(`${out}history.json`, JSON.stringify(hist));
 writeFileSync(`${out}calendar.json`, readFileSync(`${root}agent/markets.json`));
 console.log("synced", Object.keys(deployments));
 // The newest posted result, baked in so the homepage hero plays instantly without waiting on an RPC.
