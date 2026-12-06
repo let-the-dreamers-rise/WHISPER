@@ -9,11 +9,11 @@ import { useNow } from "@/lib/hooks";
 import { Attest } from "./Attest";
 import { run } from "@/lib/tx";
 
-const NAV = [["/markets", "Markets"], ["/hedge", "Hedge"], ["/portfolio", "Portfolio"], ["/results", "Results"], ["/calendar", "Calendar"], ["/developers", "Developers"], ["/how", "How it works"]] as const;
-const TABS = [["/markets", "Markets", "◎"], ["/hedge", "Hedge", "⛨"], ["/portfolio", "Portfolio", "▤"], ["/results", "Results", "✓"], ["/calendar", "Calendar", "▦"]] as const;
+const NAV = [["/markets", "Markets"], ["/hedge", "Hedge"], ["/portfolio", "Portfolio"], ["/live", "Live"], ["/results", "Results"], ["/leaders", "Leaders"], ["/calendar", "Calendar"], ["/developers", "Developers"], ["/how", "How it works"]] as const;
+const TABS = [["/markets", "Markets", "◎"], ["/hedge", "Hedge", "⛨"], ["/live", "Live", "◉"], ["/portfolio", "Portfolio", "▤"], ["/leaders", "Leaders", "★"]] as const;
 const TABS_CSS = `
 .navlinks a.on{color:var(--text);background:var(--panel-2)}
-@media (max-width:1180px){.navlinks a:nth-child(n+6){display:none}}
+@media (max-width:1180px){.navlinks a:nth-child(n+7){display:none}}
 @media (max-width:900px){.navlinks a:nth-child(n+4){display:none}}
 .tabbar{display:none}
 @media (max-width:720px){

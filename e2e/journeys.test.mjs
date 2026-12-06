@@ -130,7 +130,7 @@ test("phone: home and market pages don't scroll sideways", async () => {
 });
 
 test("every app page loads with the nav and no script errors", async () => {
-  for (const path of ["/markets", "/hedge", "/portfolio", "/results", "/calendar", "/developers", "/how"]) {
+  for (const path of ["/markets", "/hedge", "/portfolio", "/live", "/results", "/leaders", "/calendar", "/developers", "/how"]) {
     const { page, ctx, errors } = await open(path, { viewport: { width: 1360, height: 900 } });
     await page.waitForSelector("h1", { timeout: 20_000 });
     assert.equal(await page.locator('nav[aria-label="Main"] a[aria-current="page"]').count(), 1, `${path} nav`);
@@ -176,4 +176,33 @@ test("a market link can open a range with an amount filled in", async () => {
   await page.waitForSelector(".sheet input.amt", { timeout: 25_000 });
   assert.equal(await page.inputValue(".sheet input.amt"), "7");
   await ctx.close();
+});
+
+test("live: a settled report walks through filing, result and settlement", async () => {
+  const { page, ctx, errors } = await open("/live", { viewport: { width: 1360, height: 900 } });
+  await page.click('.lpick button:has-text("CRM")', { timeout: 25_000 });
+  await page.waitForSelector("text=/Result posted: −10\\.36%/", { timeout: 20_000 });
+  assert.ok(await page.locator(".step.done").count() >= 5);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
+test("the filing relay finds Salesforce's earnings 8-K on EDGAR", async () => {
+  const j = await (await fetch(`${BASE}/api/filing?t=CRM&since=1796200000`)).json();
+  assert.equal(j.filed, true);
+  assert.equal(j.accession, "0001108524-26-000258");
+});
+
+test("lenders get a safe LTV through each open report", async () => {
+  const res = await fetch(`${BASE}/api/risk`);
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  const { data } = await res.json();
+  assert.ok(data.length >= 2);
+  for (const r of data) assert.ok(r.maxLtvThroughReport > 0.3 && r.maxLtvThroughReport < 0.95 && r.planForGapBps >= r.historyAvgGapBps, r.ticker);
+});
+
+test("the leaderboard is rebuilt from onchain events", async () => {
+  const j = await (await fetch(`${BASE}/api/leaders`)).json();
+  assert.ok(Array.isArray(j.leaders), JSON.stringify(j));
+  assert.equal(typeof j.wallets, "number");
 });

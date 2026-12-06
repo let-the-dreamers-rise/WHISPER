@@ -82,6 +82,13 @@ for (const m of data)
       </div>
 
       <div className="sec2">
+        <h2>Earnings risk for lenders</h2>
+        <p className="lead">A tokenized stock can&apos;t be liquidated while its market is shut, so an earnings gap lands on a lender all at once. This feed gives, for every report with an open market, the gap to plan for (the larger of the crowd&apos;s expected gap and the stock&apos;s 90th-percentile past gap) and the highest loan-to-value that would stay solvent through the open.</p>
+        <pre className="code">{`GET ${origin}/api/risk
+# maxLtvThroughReport = (1 - planForGap) x (1 - 5% liquidation penalty)`}</pre>
+      </div>
+
+      <div className="sec2">
         <h2>Gasless staking in your app</h2>
         <p className="lead">Batch faucet, approve and stake with ERC-5792 and point the paymaster capability at Whisper&apos;s ERC-7677 service. It sponsors only calls to Whisper contracts, checked onchain, so there is no key to share.</p>
         <pre className="code">{`await wallet.sendCalls({

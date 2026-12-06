@@ -31,10 +31,12 @@ export function Footer() {
           <Link href="/markets">Markets</Link>
           <Link href="/hedge">Hedge your stocks</Link>
           <Link href="/portfolio">Portfolio</Link>
+          <Link href="/live">Watch it settle</Link>
           <Link href="/results">Results</Link>
+          <Link href="/leaders">Leaderboard</Link>
           <Link href="/calendar">Earnings calendar</Link>
           <Link href="/how">How it works</Link>
-          <Link href="/developers">Developers: feed + embed</Link>
+          <Link href="/developers">Developers: feed, risk API, embed</Link>
         </div>
         <div>
           <h4>Proof</h4>
