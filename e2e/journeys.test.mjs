@@ -8,7 +8,13 @@ import { createRequire } from "node:module";
 
 const { chromium, devices } = createRequire(import.meta.url)("playwright");
 const BASE = process.env.BASE_URL ?? "https://whisper-markets.vercel.app";
-const TICKERS = ["CRM", "AVGO", "ADBE", "MU", "LULU", "CHWY", "NKE"];
+const TICKERS = ["CRM", "AVGO", "ADBE", "MU", "LULU", "CHWY", "NKE", "PL", "ORCL", "PLAY"];
+// The first market still open for calls (journeys must not depend on today's date).
+const openMarket = async () => {
+  const { data } = await (await fetch(`${BASE}/api/whisper`)).json();
+  const now = Date.now() / 1000;
+  return data.filter((m) => m.status === "Open" && Date.parse(m.cutoff) / 1000 > now).sort((a, b) => Date.parse(a.cutoff) - Date.parse(b.cutoff))[0];
+};
 let browser;
 
 before(async () => { browser = await chromium.launch(); });
@@ -155,8 +161,9 @@ test("markets: filter tabs and search narrow the list", async () => {
 
 test("hedge: typing shares sizes a cover across reports", async () => {
   const { page, ctx } = await open("/hedge", { viewport: { width: 1360, height: 900 } });
-  await page.waitForSelector('input[aria-label="AVGO shares"]', { timeout: 25_000 });
-  await page.fill('input[aria-label="AVGO shares"]', "10");
+  const t = (await openMarket()).ticker;
+  await page.waitForSelector(`input[aria-label="${t} shares"]`, { timeout: 25_000 });
+  await page.fill(`input[aria-label="${t} shares"]`, "10");
   await page.waitForTimeout(500);
   const stats = await page.innerText(".stats");
   const cost = Number(/COVER COSTS\s+(\d+)/i.exec(stats)?.[1]);
@@ -172,7 +179,7 @@ test("results: the browser re-hashes the evidence and it matches onchain", async
 });
 
 test("a market link can open a range with an amount filled in", async () => {
-  const { page, ctx } = await open("/m/2?b=1&amt=7", { viewport: { width: 1360, height: 900 } });
+  const { page, ctx } = await open(`/m/${(await openMarket()).id}?b=1&amt=7`, { viewport: { width: 1360, height: 900 } });
   await page.waitForSelector(".sheet input.amt", { timeout: 25_000 });
   assert.equal(await page.inputValue(".sheet input.amt"), "7");
   await ctx.close();

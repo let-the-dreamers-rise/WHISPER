@@ -101,7 +101,7 @@ export default function LivePage() {
         One report, from the SEC filing to the result onchain. This page updates on its own: leave it open on report night.
       </PageHead>
       <div className="lpick tabs">
-        {ordered.slice(0, 8).map((x) => (
+        {ordered.map((x) => (
           <button key={String(x.id)} className={x.id === m.id ? "on" : ""} onClick={() => setSel(String(x.id))}>{x.ticker}</button>
         ))}
       </div>
