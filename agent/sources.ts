@@ -79,6 +79,24 @@ async function yahoo(ticker: string): Promise<PriceSource> {
   return { name: "Yahoo Finance", url, bars };
 }
 
+/** Nasdaq's own historical quotes (no key): the listing venue's official open and close. */
+async function nasdaq(ticker: string): Promise<PriceSource> {
+  const from = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  const url = `https://api.nasdaq.com/api/quote/${ticker}/historical?assetclass=stocks&fromdate=${from}&limit=120`;
+  // Nasdaq drops connections for user agents that contain a URL, so use the short name.
+  const rows = (await getJson(url, "whisper-settler/0.1"))?.data?.tradesTable?.rows;
+  if (!Array.isArray(rows)) throw new Error("nasdaq: no rows");
+  const num = (x: string) => Number(String(x).replace(/[$,]/g, ""));
+  const bars: DailyBar[] = rows
+    .map((r: any) => {
+      const [m, d, y] = String(r.date).split("/");
+      return { date: `${y}-${m}-${d}`, open: num(r.open), close: num(r.close) };
+    })
+    .filter((b: DailyBar) => b.open > 0 && b.close > 0)
+    .sort((a: DailyBar, b: DailyBar) => a.date.localeCompare(b.date));
+  return { name: "Nasdaq", url, bars };
+}
+
 /** Alpha Vantage TIME_SERIES_DAILY (free key: ALPHAVANTAGE_KEY). */
 async function alphaVantage(ticker: string): Promise<PriceSource> {
   const key = process.env.ALPHAVANTAGE_KEY;
@@ -107,8 +125,8 @@ async function twelveData(ticker: string): Promise<PriceSource> {
 
 /** All configured price sources that answered. Evidence needs at least two that agree. */
 export async function priceSources(ticker: string): Promise<{ ok: PriceSource[]; failed: string[] }> {
-  const names = ["Yahoo Finance", "Alpha Vantage", "Twelve Data"];
-  const settled = await Promise.allSettled([yahoo(ticker), alphaVantage(ticker), twelveData(ticker)]);
+  const names = ["Yahoo Finance", "Nasdaq", "Alpha Vantage", "Twelve Data"];
+  const settled = await Promise.allSettled([yahoo(ticker), nasdaq(ticker), alphaVantage(ticker), twelveData(ticker)]);
   const ok: PriceSource[] = [];
   const failed: string[] = [];
   settled.forEach((r, i) => {
