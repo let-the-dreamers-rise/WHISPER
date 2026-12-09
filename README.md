@@ -1,5 +1,7 @@
 # Whisper
 
+**Code:** https://github.com/let-the-dreamers-rise/whisper · **Live app:** https://whisper-markets.vercel.app
+
 **Hedge or call how far a stock gaps overnight after earnings, on Base. Results are settled from the SEC filing and the official open, not from a price feed.**
 
 Live: **https://whisper-markets.vercel.app** · Embed demo: [/embed-demo.html](https://whisper-markets.vercel.app/embed-demo.html) · Chain: Base Sepolia (test USDC only, not for US persons)

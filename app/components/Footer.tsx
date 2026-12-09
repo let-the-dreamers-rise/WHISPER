@@ -42,6 +42,7 @@ export function Footer() {
           <h4>Proof</h4>
           <a href={scan(dep?.markets)} target="_blank" rel="noreferrer">Markets contract ↗</a>
           <a href={dep?.markets ? `https://repo.sourcify.dev/84532/${dep.markets}` : "#"} target="_blank" rel="noreferrer">Verified source ↗</a>
+          <a href="https://github.com/let-the-dreamers-rise/whisper" target="_blank" rel="noreferrer">Open source on GitHub ↗</a>
           <a href="/evidence/84532-1.json" target="_blank" rel="noreferrer">Latest evidence ↗</a>
           <a href={scan((dep as any)?.timelock)} target="_blank" rel="noreferrer">24h public timelock ↗</a>
         </div>
