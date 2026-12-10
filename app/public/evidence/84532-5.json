@@ -1,0 +1,30 @@
+{
+  "ticker": "LULU",
+  "filing": {
+    "accession": "0001397187-26-000149",
+    "acceptedAt": 1796764118,
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1397187/000139718726000149/",
+    "acceptedAtISO": "2026-12-08T21:08:38.000Z"
+  },
+  "prevCloseDate": "2026-12-08",
+  "openDate": "2026-12-09",
+  "prevClose": 96.12,
+  "open": 93.03,
+  "moveBps": -321,
+  "quotes": [
+    {
+      "source": "Nasdaq",
+      "url": "https://api.nasdaq.com/api/quote/LULU/historical?assetclass=stocks&fromdate=2026-09-11&limit=120",
+      "prevClose": 96.12,
+      "open": 93.03
+    }
+  ],
+  "failedSources": [
+    "Yahoo Finance: 429 https://query1.finance.yahoo.com/v8/finance/chart/LULU?interval=1d&range=6mo",
+    "Alpha Vantage: no ALPHAVANTAGE_KEY",
+    "Twelve Data: no TWELVEDATA_KEY"
+  ],
+  "agreement": "single-source",
+  "generatedAt": "2026-12-10T21:41:46.611Z"
+}
