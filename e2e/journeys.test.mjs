@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Browser journeys against the real site (default) or a local build.
 //   node --test e2e/                         # production
 //   BASE_URL=http://localhost:3007 node --test e2e/
@@ -29,11 +30,13 @@ async function open(path, opts = {}) {
   return { page, ctx, errors };
 }
 
-test("homepage replays the real Salesforce gap and has no script errors", async () => {
+test("homepage replays the newest real gap and has no script errors", async () => {
+  const last = JSON.parse(readFileSync(new URL("../app/lib/generated/last-gap.json", import.meta.url), "utf8"));
   const { page, ctx, errors } = await open("/", { viewport: { width: 1280, height: 900 } });
-  await page.waitForFunction(() => /10\.4/.test(document.body.innerText), null, { timeout: 20_000 });
+  const shown = (Math.abs(last.moveBps) / 100).toFixed(1).replace(".", "\\.");
+  await page.waitForFunction((re) => new RegExp(re).test(document.body.innerText), shown, { timeout: 20_000 });
   const text = await page.innerText("body");
-  assert.match(text, /Salesforce|CRM/);
+  assert.ok(text.includes(last.ticker), last.ticker);
   assert.deepEqual(errors, []);
   await ctx.close();
 });
