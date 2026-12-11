@@ -1,0 +1,35 @@
+{
+  "ticker": "AVGO",
+  "filing": {
+    "accession": "0001730168-26-000089",
+    "acceptedAt": 1796851076,
+    "items": "2.02,8.01,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/",
+    "acceptedAtISO": "2026-12-09T21:17:56.000Z"
+  },
+  "prevCloseDate": "2026-12-09",
+  "openDate": "2026-12-10",
+  "prevClose": 316.36999755859375,
+  "open": 323.91750671386717,
+  "moveBps": 238,
+  "quotes": [
+    {
+      "source": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO?interval=1d&range=6mo",
+      "prevClose": 316.3699951171875,
+      "open": 323.9200134277344
+    },
+    {
+      "source": "Nasdaq",
+      "url": "https://api.nasdaq.com/api/quote/AVGO/historical?assetclass=stocks&fromdate=2026-09-12&limit=120",
+      "prevClose": 316.37,
+      "open": 323.915
+    }
+  ],
+  "failedSources": [
+    "Alpha Vantage: no ALPHAVANTAGE_KEY",
+    "Twelve Data: no TWELVEDATA_KEY"
+  ],
+  "agreement": "ok",
+  "generatedAt": "2026-12-11T12:01:08.649Z"
+}

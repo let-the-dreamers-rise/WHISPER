@@ -1,0 +1,35 @@
+{
+  "ticker": "ADBE",
+  "filing": {
+    "accession": "0000796343-26-000177",
+    "acceptedAt": 1796850350,
+    "items": "2.02,9.01",
+    "url": "https://www.sec.gov/Archives/edgar/data/796343/000079634326000177/",
+    "acceptedAtISO": "2026-12-09T21:05:50.000Z"
+  },
+  "prevCloseDate": "2026-12-09",
+  "openDate": "2026-12-10",
+  "prevClose": 208.10000305175782,
+  "open": 197.7100033569336,
+  "moveBps": -499,
+  "quotes": [
+    {
+      "source": "Yahoo Finance",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/ADBE?interval=1d&range=6mo",
+      "prevClose": 208.10000610351562,
+      "open": 197.7100067138672
+    },
+    {
+      "source": "Nasdaq",
+      "url": "https://api.nasdaq.com/api/quote/ADBE/historical?assetclass=stocks&fromdate=2026-09-12&limit=120",
+      "prevClose": 208.1,
+      "open": 197.71
+    }
+  ],
+  "failedSources": [
+    "Alpha Vantage: no ALPHAVANTAGE_KEY",
+    "Twelve Data: no TWELVEDATA_KEY"
+  ],
+  "agreement": "ok",
+  "generatedAt": "2026-12-11T12:01:15.950Z"
+}
